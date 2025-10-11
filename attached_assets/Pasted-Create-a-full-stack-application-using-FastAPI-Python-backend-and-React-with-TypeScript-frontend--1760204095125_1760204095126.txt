@@ -1,0 +1,57 @@
+Create a full-stack application using FastAPI (Python backend) and React with TypeScript (frontend).
+
+🎯 Requirements:
+1. Database:
+   - Use PostgreSQL with the following connection string:
+     host=localhost
+     port=5432
+     user=postgres
+     password=pass@123
+   - Create a table named "user" with the following columns based on the Excel file (NO_COPY.xls):
+     - id (serial primary key)
+     - firstname (varchar)
+     - lastname (varchar)
+     - regno (varchar unique)
+     - dateofbirth (date)
+     - degree (varchar)
+     - year (varchar)
+     - hall_no (varchar)
+     - seat_no (varchar)
+
+2. FastAPI backend:
+   - Implement endpoints:
+     - POST /auth/admin/login → validates admin credentials (hardcoded: admin@local / admin123)
+     - POST /auth/student/login → validates using regno + dateofbirth
+     - GET /users → list all users (admin only)
+     - POST /users → add new user manually
+     - PUT /users/{id} → update user
+     - DELETE /users/{id} → delete user
+     - POST /users/upload-excel → upload Excel file to bulk insert users (use pandas)
+   - Automatically create the table if it doesn’t exist on startup.
+   - Use SQLAlchemy for ORM and psycopg2 for PostgreSQL connection.
+   - Enable CORS for React frontend.
+   - Return meaningful JSON responses (e.g. success, message, data).
+
+3. React + TypeScript frontend:
+   - Two login screens:
+     - **Admin Login** → redirects to dashboard with a table of users.
+     - **Student Login** → after login, show their details (name, degree, year, hall_no, seat_no).
+   - Admin Dashboard:
+     - Display user list in a table.
+     - Add, Edit, Delete users manually.
+     - Upload Excel file (accept `.xls` / `.xlsx`).
+   - Student Page:
+     - Input fields: RegNo + Date of Birth.
+     - Show fetched data if valid.
+   - Use Axios to call backend APIs.
+   - Use React Router for navigation (`/admin`, `/student`).
+
+4. General:
+   - Ensure backend runs on port 8000 and frontend on port 3000.
+   - Make sure to auto-install dependencies:
+     - FastAPI, Uvicorn, SQLAlchemy, psycopg2, pandas, python-multipart
+     - React, TypeScript, Axios, React Router DOM, Material UI (for UI)
+   - The app must run correctly in Replit’s free tier (single container, localhost DB).
+   - Show how to run:
+     - `python main.py` for backend
+     - `npm start` for frontend
